@@ -1,6 +1,8 @@
 import { Routes } from '@angular/router';
 import { CounterPage } from './pages/counter/counter';
+import { Hero } from './pages/hero/hero';
 
 export const routes: Routes = [
-  { path: '', component: CounterPage }
+  { path: '', component: CounterPage },
+  { path: 'hero', component: Hero }
 ];
