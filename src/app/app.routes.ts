@@ -4,5 +4,6 @@ import { Hero } from './pages/hero/hero';
 
 export const routes: Routes = [
   { path: '', component: CounterPage },
-  { path: 'hero', component: Hero }
+  { path: 'hero', component: Hero },
+  { path: '**', redirectTo: '' }
 ];

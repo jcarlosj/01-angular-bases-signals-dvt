@@ -1,0 +1,36 @@
+<style>
+  .navbar {
+    background-color: #212121;
+    padding: 1rem;
+
+    .navbar-menu {
+      align-items: center;
+      color: white;
+      display: flex;
+      gap: 1rem;
+      justify-content: space-around;
+      margin: 0;
+      padding: 0;
+      width: 100%;
+
+      .menu-item {
+        list-style: none;
+
+        a {
+          color: white;
+          font-weight: bold;
+          text-decoration: none;
+        }
+      }
+    }
+  }
+</style>
+
+<header class="header">
+  <nav class="navbar">
+    <ul class="menu navbar-menu">
+      <li class="menu-item"><a routerLink="/">Counter</a></li>
+      <li class="menu-item"><a [routerLink]="['/hero']">Hero</a></li>
+    </ul>
+  </nav>
+</header>
