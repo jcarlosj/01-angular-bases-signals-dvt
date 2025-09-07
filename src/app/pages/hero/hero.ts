@@ -1,5 +1,5 @@
 import { UpperCasePipe } from "@angular/common";
-import { Component, signal, WritableSignal } from "@angular/core";
+import { Component, computed, signal, WritableSignal } from "@angular/core";
 
 @Component({
   selector: 'app-hero',
@@ -21,9 +21,14 @@ export class Hero {
     this.age.set( 60 );
   }
 
-  getHeroDescription() {
+  public capitalizedName = computed( () => {
+    return this.name().toUpperCase();
+  });
+
+  // Computed property similar to a getter
+  public description = computed( () => {
     return `${ this.name() } - ${ this.age() }`;
-  }
+  });
 
   resetForm() {
     this.name.set('Ironman');
