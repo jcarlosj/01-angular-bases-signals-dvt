@@ -20,6 +20,11 @@
           color: white;
           font-weight: bold;
           text-decoration: none;
+
+          &.active {
+            border-bottom: 2px solid orange;
+            color: orange;
+          }
         }
       }
     }
@@ -29,8 +34,20 @@
 <header class="header">
   <nav class="navbar">
     <ul class="menu navbar-menu">
-      <li class="menu-item"><a routerLink="/">Counter</a></li>
-      <li class="menu-item"><a [routerLink]="['/hero']">Hero</a></li>
+      <li class="menu-item">
+        <a
+          routerLink="/"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+        >Counter</a>
+      </li>
+      <li class="menu-item">
+        <a
+          [routerLink]="['/hero']"
+          [routerLinkActive]="'active'"
+          [routerLinkActiveOptions]="{ exact: true }"
+        >Hero</a>
+      </li>
     </ul>
   </nav>
 </header>
