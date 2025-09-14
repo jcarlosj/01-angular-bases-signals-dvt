@@ -21,7 +21,10 @@
         <li>
           <span>{{ idx + 1 }}</span> -
           <span>{{ character.name }}</span> -
-          <strong class="text-danger">({{ character.power }})</strong>
+          <strong
+            [class.text-danger]="character.power > 1500"
+            [class.text-primary]="character.power < 1500"
+          >({{ character.power }})</strong>
         </li>
       }
     </ul>
