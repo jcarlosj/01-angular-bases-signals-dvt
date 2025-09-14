@@ -7,5 +7,6 @@ import type { Character } from '../../../interfaces/character.interface';   // E
   templateUrl: './character-list.html'
 })
 export class CharacterList {
+  public listName = input<string>('Lista');
   public characters = input.required<Character[]>();
 }

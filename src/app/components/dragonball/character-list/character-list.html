@@ -1,39 +1,41 @@
-    <ul class="character-list">
-      @for (character of characters(); track character.id; let idx = $index ) {
+<h2>{{ listName() }}</h2>
 
-        @if( character.power > 1000 ) {
+<ul class="character-list">
+  @for (character of characters(); track character.id; let idx = $index ) {
 
-          <li>
-            <span>{{ idx + 1 }}</span> -
-            <span>{{ character.name }}</span> -
-            <!-- <strong
-              [class.text-danger]="character.power > 1500"
-              [class.text-primary]="character.power < 1500"
-            >({{ character.power }})</strong> -->
+    @if( character.power > 1000 ) {
 
-            <!-- <strong [ngClass]="{
-              'text-danger': character.power > 2000,
-              'text-warning': character.power <= 2000 && character.power >= 1500,
-              'text-primary': character.power < 1500
-            }">({{ character.power }})</strong> -->
+      <li>
+        <span>{{ idx + 1 }}</span> -
+        <span>{{ character.name }}</span> -
+        <!-- <strong
+          [class.text-danger]="character.power > 1500"
+          [class.text-primary]="character.power < 1500"
+        >({{ character.power }})</strong> -->
 
-            <!-- <strong [ngClass]="powerAverageClass( character.power )">({{ character.power }})</strong> -->
+        <!-- <strong [ngClass]="{
+          'text-danger': character.power > 2000,
+          'text-warning': character.power <= 2000 && character.power >= 1500,
+          'text-primary': character.power < 1500
+        }">({{ character.power }})</strong> -->
 
-            <strong>
-              ({{ character.power }})
-            </strong>
+        <!-- <strong [ngClass]="powerAverageClass( character.power )">({{ character.power }})</strong> -->
 
-          </li>
+        <strong>
+          ({{ character.power }})
+        </strong>
 
-        }
-        @else {
-          <li>
-            <span>{{ idx + 1 }}</span> -
-            <span>Oculto por bajo poder</span> -
-            <strong class="text-secondary">(-1000)</strong>
-          </li>
-        }
+      </li>
+
+    }
+    @else {
+      <li>
+        <span>{{ idx + 1 }}</span> -
+        <span>Oculto por bajo poder</span> -
+        <strong class="text-secondary">(-1000)</strong>
+      </li>
+    }
 
 
-      }
-    </ul>
+  }
+</ul>
