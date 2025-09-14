@@ -21,10 +21,15 @@
         <li>
           <span>{{ idx + 1 }}</span> -
           <span>{{ character.name }}</span> -
-          <strong
+          <!-- <strong
             [class.text-danger]="character.power > 1500"
             [class.text-primary]="character.power < 1500"
-          >({{ character.power }})</strong>
+          >({{ character.power }})</strong> -->
+          <strong [ngClass]="{
+            'text-danger': character.power > 2000,
+            'text-warning': character.power <= 2000 && character.power >= 1500,
+            'text-primary': character.power < 1500
+          }">({{ character.power }})</strong>
         </li>
       }
     </ul>
