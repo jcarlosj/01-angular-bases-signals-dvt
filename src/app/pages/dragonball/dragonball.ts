@@ -19,4 +19,12 @@ export class Dragonball {
     { id: 2, name: 'Vegeta', power: 1500 },
     { id: 3, name: 'Piccolo', power: 1300 }
   ]);
+
+  public powerAverage ( power: number ) {
+    return {
+      'text-danger': power > 2000,
+      'text-warning': power <= 2000 && power >= 1500,
+      'text-primary': power < 1500
+    };
+  }
 }
