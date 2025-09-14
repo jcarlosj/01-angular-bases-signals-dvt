@@ -18,15 +18,41 @@
     <h2>Listado</h2>
     <ul class="character-list">
       @for (character of characters(); track character.id; let idx = $index ) {
-        <li>
-          <span>{{ idx + 1 }}</span> -
-          <span>{{ character.name }}</span> -
-          <!-- <strong
-            [class.text-danger]="character.power > 1500"
-            [class.text-primary]="character.power < 1500"
-          >({{ character.power }})</strong> -->
-          <strong [ngClass]="powerAverage( character.power )">({{ character.power }})</strong>
-        </li>
+
+        @if( character.power > 1000 ) {
+
+          <li>
+            <span>{{ idx + 1 }}</span> -
+            <span>{{ character.name }}</span> -
+            <!-- <strong
+              [class.text-danger]="character.power > 1500"
+              [class.text-primary]="character.power < 1500"
+            >({{ character.power }})</strong> -->
+
+            <!-- <strong [ngClass]="{
+              'text-danger': character.power > 2000,
+              'text-warning': character.power <= 2000 && character.power >= 1500,
+              'text-primary': character.power < 1500
+            }">({{ character.power }})</strong> -->
+
+            <!-- <strong [ngClass]="powerAverageClass( character.power )">({{ character.power }})</strong> -->
+
+            <strong [ngClass]="powerAverageClasesComputed()[idx]">
+              ({{ character.power }})
+            </strong>
+
+          </li>
+
+        }
+        @else {
+          <li>
+            <span>{{ idx + 1 }}</span> -
+            <span>Oculto por bajo poder</span> -
+            <strong class="text-secondary">(-1000)</strong>
+          </li>
+        }
+
+
       }
     </ul>
   </div>
