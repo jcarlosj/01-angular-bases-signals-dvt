@@ -1,4 +1,4 @@
-import { Component, input, signal, WritableSignal } from '@angular/core';
+import { Component, input, output, signal, WritableSignal } from '@angular/core';
 import { Character } from '../../../interfaces/character.interface';
 
 @Component({
@@ -11,6 +11,8 @@ export class CharacterForm {
 
   public name: WritableSignal<string> = signal( '' );
   public power: WritableSignal<number> = signal( 0 );
+
+  public newCharacter = output<Character>();
 
   public addCharacter() {
     // console.log( this.name(), this.power() );
@@ -28,6 +30,7 @@ export class CharacterForm {
     console.log( newCharacter );
 
     // this.characters.update( list => [ ...list, newCharacter ]);
+    this.newCharacter.emit( newCharacter );
     this.resetFields();
   }
 

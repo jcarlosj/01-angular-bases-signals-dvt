@@ -21,7 +21,7 @@
 
         <!-- <strong [ngClass]="powerAverageClass( character.power )">({{ character.power }})</strong> -->
 
-        <strong>
+        <strong [ngClass]="powerAverageClasesComputed()[idx]">
           ({{ character.power }})
         </strong>
 
