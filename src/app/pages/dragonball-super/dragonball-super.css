@@ -1,0 +1,11 @@
+:host {
+  border: 1px dotted blue;
+  display: block;
+  padding: 1rem;
+}
+
+.character-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}

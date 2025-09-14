@@ -8,5 +8,6 @@ export const routes: Routes = [
   { path: '', component: CounterPage },
   { path: 'hero', component: Hero },
   { path: 'dragonball', component: Dragonball },
+  { path: 'dragonball-super', loadComponent: () => import('./pages/dragonball-super/dragonball-super').then( c => c.DragonballSuper ) },
   { path: '**', redirectTo: '' }
 ];
