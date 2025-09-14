@@ -14,6 +14,9 @@ interface Character {
   imports: [NgClass]
 })
 export class Dragonball {
+  public name: WritableSignal<string> = signal( 'Gohan' );
+  public power: WritableSignal<number> = signal( 700 );
+
   public characters: WritableSignal<Character[]> = signal<Character[]>([
     { id: 1, name: 'Goku', power: 2500 },
     { id: 2, name: 'Vegeta', power: 1500 },
@@ -42,4 +45,27 @@ export class Dragonball {
           : 'text-primary';
     });
   });
+
+  public addCharacter() {
+    // console.log( this.name(), this.power() );
+
+    if( !this.name() || !this.power() || this.power() <= 0 ) {
+      return;
+    }
+
+    const newCharacter: Character = {
+      id: this.characters().length + 1,
+      name: this.name(),
+      power: this.power()
+    }
+
+    this.characters.update( list => [ ...list, newCharacter ]);
+    this.resetFields();
+  }
+
+  private resetFields() {
+    this.name.set( '' );
+    this.power.set( 0 );
+  }
+
 }

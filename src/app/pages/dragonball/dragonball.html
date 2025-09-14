@@ -5,13 +5,34 @@
   <div class="col-12 col-sm-6">
     <h2>Formulario</h2>
     <div class="field mt-2">
-      <input type="text" class="form-control" placeholder="Nombre del personaje" />
+      <input
+        type="text"
+        class="form-control"
+        placeholder="Nombre del personaje"
+        [value]="name()"
+        (change)="name.set(txtName.value)"
+        (input)="name.set(txtName.value)"
+        #txtName
+      />
+      <small>Name: {{ this.name() }}</small>
     </div>
     <div class="field mt-2">
-      <input type="number" class="form-control" placeholder="Poder del personaje" />
+      <input
+        type="number"
+        class="form-control"
+        placeholder="Poder del personaje"
+        [value]="power()"
+        (change)="power.set( +txtPower.value )"
+        (input)="power.set( +txtPower.value )"
+        #txtPower
+      />
+      <small>Power: {{ this.power() }}</small>
     </div>
     <div class="field mt-2">
-      <button class="btn btn-primary">Agregar</button>
+      <button
+        class="btn btn-primary"
+        (click)="addCharacter()"
+      >Agregar</button>
     </div>
   </div>
   <div class="col-12 col-sm-6">
