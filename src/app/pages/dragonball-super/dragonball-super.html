@@ -5,14 +5,14 @@
   <div class="col-12 col-sm-6">
     <dragonball-character-form
       formName = 'Listado de personajes'
-      [characters]="characters()"
+      [characters]="dragonballSuperService.characters()"
       (newCharacter)="addCharacter( $event )"
     />
   </div>
   <div class="col-12 col-sm-6">
     <dragonball-character-list
       listName = 'Listado de personajes'
-      [characters]="characters()"
+      [characters]="dragonballSuperService.characters()"
     />
   </div>
 </section>

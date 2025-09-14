@@ -1,8 +1,10 @@
 import { NgClass } from '@angular/common';
-import { Component, computed, signal, WritableSignal } from '@angular/core';
+import { Component, computed, inject, signal, WritableSignal } from '@angular/core';
 import { CharacterList } from "../../components/dragonballsuper/character-list/character-list";
 import { Character } from '../../interfaces/character.interface';
 import { CharacterForm } from "../../components/dragonballsuper/character-form/character-form";
+import { DragonballSuperService } from '../../services/dragonball-super.service';
+
 
 @Component({
   selector: 'app-dragonball-super',
@@ -11,17 +13,11 @@ import { CharacterForm } from "../../components/dragonballsuper/character-form/c
   imports: [CharacterList, CharacterForm]
 })
 export class DragonballSuper {
-
-  public characters: WritableSignal<Character[]> = signal<Character[]>([
-    { id: 1, name: 'Goku', power: 2500 },
-    { id: 2, name: 'Vegeta', power: 1500 },
-    { id: 3, name: 'Piccolo', power: 1300 },
-    { id: 4, name: 'Yamcha', power: 700 },
-    { id: 5, name: 'Krillin', power: 600 },
-  ]);
+  public dragonballSuperService = inject( DragonballSuperService );
+  // constructor( private dragonballService: dragonballSuperService ) {}
 
   public addCharacter( newCharacter: Character ) {
-    this.characters.update( list => [ ...list, newCharacter ]);
+    this.dragonballSuperService.addCharacter( newCharacter );
   }
 
 }
