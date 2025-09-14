@@ -1,18 +1,16 @@
 import { NgClass } from '@angular/common';
 import { Component, computed, signal, WritableSignal } from '@angular/core';
-import { CharacterList } from "../../components/dragonball/character-list/character-list";
+import { CharacterList } from "../../components/dragonballsuper/character-list/character-list";
 import { Character } from '../../interfaces/character.interface';
-
+import { CharacterForm } from "../../components/dragonballsuper/character-form/character-form";
 
 @Component({
   selector: 'app-dragonball-super',
   templateUrl: './dragonball-super.html',
   styleUrl: './dragonball-super.css',
-  imports: [CharacterList]
+  imports: [CharacterList, CharacterForm]
 })
 export class DragonballSuper {
-  public name: WritableSignal<string> = signal( '' );
-  public power: WritableSignal<number> = signal( 0 );
 
   public characters: WritableSignal<Character[]> = signal<Character[]>([
     { id: 1, name: 'Goku', power: 2500 },
@@ -42,27 +40,5 @@ export class DragonballSuper {
           : 'text-primary';
     });
   });
-
-  public addCharacter() {
-    // console.log( this.name(), this.power() );
-
-    if( !this.name() || !this.power() || this.power() <= 0 ) {
-      return;
-    }
-
-    const newCharacter: Character = {
-      id: this.characters().length + 1,
-      name: this.name(),
-      power: this.power()
-    }
-
-    this.characters.update( list => [ ...list, newCharacter ]);
-    this.resetFields();
-  }
-
-  private resetFields() {
-    this.name.set( '' );
-    this.power.set( 0 );
-  }
 
 }
